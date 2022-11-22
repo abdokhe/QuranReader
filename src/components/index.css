@@ -1,0 +1,9 @@
+.surahList {
+    -ms-overflow-style: none;
+    overflow: -moz-scrollbars-none;
+    scrollbar-width: none;
+}
+
+.surahList::-webkit-scrollbar {
+    display: none; /* Safari and Chrome */
+}

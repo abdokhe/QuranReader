@@ -1,25 +1,34 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import Home from "./pages/Home";
+import Quran from "./pages/Quran";
+import Footer from "./components/Footer";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="full_container overflow-x-hidden overflow-y-auto">
+      <Router>
+          {/* A <Switch> looks through its children <Route>s and
+              renders the first one that matches the current URL. */}
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/quran" element={<Quran />} />
+            <Route path="*" element={<NoMatch />} />
+          </Routes>
+      </Router>
+      <Footer />
     </div>
+  );
+}
+
+function NoMatch() {
+  return (
+    <>
+      <h1 className="text-black text-4xl text-center mt-10">
+        No Match Found 404.
+      </h1>
+      <br />
+      <Link to={"/"} className="mx-auto">Return To Home</Link>
+    </>
   );
 }
 
