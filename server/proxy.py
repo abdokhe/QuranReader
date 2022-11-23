@@ -6,6 +6,10 @@ import requests
 app = Flask(__name__)
 CORS(app)
 
+host = "192.168.1.100"
+port = 5000
+debug = False
+
 @app.route("/get", methods=["POST"])
 def request_handler_for_get() -> Response:
     url = request.json["url"]
@@ -37,4 +41,7 @@ def request_handler_for_get() -> Response:
 # 'X-CDN-PoP': 'London',
 # 'X-CDN-Provider': 'Islamic Network powered by Mamluk',
 # 'Content-Encoding': 'gzip'
-# } 
+# }
+
+if __name__ == "__main__":
+    app.run(host=host, port=port, debug=debug)

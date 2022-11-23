@@ -8,7 +8,7 @@ interface ayahBody {
 
 export const api = createApi({
     reducerPath: "api",
-    baseQuery: fetchBaseQuery({baseUrl: "http://127.0.0.1:5000"}),
+    baseQuery: fetchBaseQuery({baseUrl: "http://192.168.1.100:5000"}),
     tagTypes: ["api"],
     endpoints: (builder) => ({
         getMetaData: builder.query<MetadataRequest, void>({
@@ -29,7 +29,7 @@ export const api = createApi({
                     url: "get",
                     method: "POST",
                     body: {
-                        url: `http://api.alquran.cloud/v1/ayah/${body.surahNumber}:${body.ayahNumber}`
+                        url: `http://api.alquran.cloud/v1/ayah/${body.surahNumber}:${body.ayahNumber}/quran-tajweed`
                     }
                 }
             }

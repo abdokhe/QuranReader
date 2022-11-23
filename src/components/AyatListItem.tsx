@@ -1,6 +1,8 @@
 import { motion, useInView } from "framer-motion";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { api } from "../redux/api";
+import { TajweedParser } from "./helpers";
+// import { TajweedParser } from "./Helpers";
 
 
 function AyatListItem({currentSurah, keyId}: {currentSurah: number, keyId: number}) {
@@ -64,7 +66,7 @@ function AyatListItem({currentSurah, keyId}: {currentSurah: number, keyId: numbe
               exit={{ x: 400, opacity: 0 }}
               transition={{ duration: 0.25, delay: keyId * 0.003 }}>
                 {ayahResult.data === undefined ? <span>Data loading...</span> : 
-                  <span className="" dir="rtl">{ayahResult?.data?.data?.text}</span>
+                  <span className="ayah text-sm md:text-xl lg:text-2xl" dir="rtl"><AyahTajweed dir="rtl">{ayahResult?.data?.data?.text}</AyahTajweed></span>
                 }
                 {ayahResult.isError && <span className="text-red-500 font-bold text-2xl">Error loading because of <pre>{JSON.stringify(ayahResult?.error)}</pre></span>}
           </motion.div>
@@ -122,10 +124,25 @@ function OpenableAyahTypography({dir, children}: {dir: string, children: ReactNo
   return (
     <>
       {!open && needed && <span className="absolute font-extrabold text-slate-200 top-0 cursor-pointer" onClick={onClick}>click to show more</span>}
-      <span className={`max-h-${open ? "max mb-3":"[3rem] mt-2"} ${!open ? "text-ellipsis whitespace-nowrap": ""} overflow-y-hidden overflow-x-hidden`} ref={ref as any} dir={dir}>{children}</span>
+      <span className={`max-h-${open ? "max mb-3":"[3rem] mt-2"} ayah ${!open ? "text-ellipsis whitespace-nowrap": ""} overflow-y-hidden overflow-x-hidden`} ref={ref as any} dir={dir}>{children}</span>
       {open && needed && <span className="absolute font-extrabold text-slate-200 bottom-0 cursor-pointer" onClick={onClick}>click to show less</span>}
     </>
   );
 }
+
+function AyahTajweed({dir, children}: {dir: string, children: ReactNode}) {
+  const tajweedParser = new TajweedParser();
+  let ayahTajweed = children;
+
+  if (children)
+    tajweedParser.parse(children as string);
+
+  return (
+    <>
+      <span className={`max-h-max ayah overflow-y-hidden overflow-x-hidden`} dir={dir}>{ayahTajweed}</span>
+    </>
+  );
+}
+
 
 export default AyatListItem;
