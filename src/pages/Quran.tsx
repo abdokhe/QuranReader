@@ -11,7 +11,7 @@ function Home() {
     return (
         <>
             <NavBar />
-            <div className="bg-slate-50 flex-1 max-h-[calc(100%-10.5rem)] w-screen flex justify-center items-center flex-col">
+            <div className="bg-component flex-1 max-h-[calc(100%-10.5rem)] w-screen flex justify-center items-center flex-col">
                 <SurahsList>
                     {
                         metadata === undefined ? <span className="text-white font-bold text-2xl">Loading Data...</span>

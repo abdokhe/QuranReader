@@ -132,14 +132,10 @@ function OpenableAyahTypography({dir, children}: {dir: string, children: ReactNo
 
 function AyahTajweed({dir, children}: {dir: string, children: ReactNode}) {
   const tajweedParser = new TajweedParser();
-  let ayahTajweed = children;
-
-  if (children)
-    tajweedParser.parse(children as string);
 
   return (
     <>
-      <span className={`max-h-max ayah overflow-y-hidden overflow-x-hidden`} dir={dir}>{ayahTajweed}</span>
+      <span className={`max-h-max ayah overflow-y-hidden overflow-x-hidden`} dir={dir} dangerouslySetInnerHTML={{__html: tajweedParser.parse(children as string)}}></span>
     </>
   );
 }

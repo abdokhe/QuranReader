@@ -157,32 +157,24 @@ export class TajweedParser {
         ];
     }
 
+    private closeParse(text: string): string {
+        text = text.replaceAll('[', '>');
+        text = text.replaceAll(']', '&zwj;</span>');
+
+        return text;
+    }
+
     public parse(text: string) {
-        const parsedText: any[] = [text];
         this.huqms.forEach((huqm) => {
-                parsedText.forEach((item) => {
-                        if (typeof item === "string") {
-                                const identifier_length = huqm.identifier.length;
-                                
-                                const rules_indices = getIndicesOf(huqm.identifier, item, false);
-                                rules_indices.forEach((rule_index) => {
-                                        const splitted_at_index = split(item, rule_index);
+                text = text.replaceAll(huqm.identifier,
+                  `<span style="color:${huqm.html_color};" data-type="$meta['type']" data-description="$meta['description']" data-tajweed=""`);
+        });
 
-                                        const sp2 = split(splitted_at_index[1], identifier_length);
-                                        
-                                        console.log(sp2);
+        text = this.closeParse(text);
+        
+        console.log(text);
 
-                                        // parsedText.push(sp2[1]);
-                                })
-                        }
-                })
-                //   $text = str_replace(
-                        //         $meta['identifier'],
-                        //         '<tajweed class="' . $meta['default_css_class']. '" data-type="' . $meta['type'] . '" data-description="' .$meta['description'] . '" data-tajweed="',
-                        //         $text);
-        })
-
-        return parsedText;
+        return text;
     }
 }
 

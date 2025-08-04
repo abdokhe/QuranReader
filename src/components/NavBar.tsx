@@ -3,7 +3,7 @@ import { FaQuran } from "react-icons/fa";
 
 function NavBar() {
     return (
-      <nav className="bg-blue-500 h-28 w-full flex justify-center items-center flex-col text-white fill-white">
+      <nav className="bg-primary h-28 w-full flex justify-center items-center flex-col text-white fill-white">
         <Link to={"/"}>
             <span className="text-2xl font-bold">Quran Reciter</span>
             <FaQuran className="inline-block shadow-lg mx-3 h-12 w-12" />

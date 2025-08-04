@@ -121,7 +121,7 @@ function SurahListItem({surahName, surahID, ayatNumber, surahType, keyId}: surah
               exit={{ x: 400, opacity: 0 }}
               transition={{ duration: 0.25, delay: keyId * 0.001 }}
               cl-id={clickId}
-              className="w-full h-full rounded-md gap-2 shadow-lg bg-white flex justify-start px-4 items-center">
+              className="w-full h-full rounded-md gap-2 shadow-lg bg-component text-white flex justify-start px-4 items-center">
                 <span cl-id={clickId} className="text-sm md:text-xl font-bold shadow-sm px-2 py-3 rounded-sm shadow-primary">
                     {surahName}
                 </span>
